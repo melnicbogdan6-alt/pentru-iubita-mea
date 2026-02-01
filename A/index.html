@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine pentru Andreea</title>
+<style>
+/* ---------------- RESET ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body, html {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4,h5,h6 {
+  margin: 0;
+  padding: 0;
+}
+button {
+  cursor: pointer;
+  outline: none;
+  border: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------------- PAGE COMMON ---------------- */
+.page {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: absolute;
+  top:0;
+  left:0;
+  padding: 40px 20px;
+  color: #660033;
+  overflow-x: hidden;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 1s ease;
+}
+.page.show {
+  display: flex;
+  opacity: 1;
+}
+
+/* ---------------- PAGE 1 HOME ---------------- */
+#page1 {
+  background-image: url('images/bg_home.jpg');
+  flex-direction: column;
+}
+#page1 img.main-image {
+  width: 250px;
+  margin-bottom: 20px;
+  animation: pulse 2s infinite;
+}
+#page1 h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3rem;
+  margin-bottom: 20px;
+  color: #cc0066;
+  text-shadow: 2px 2px 10px #ff99cc;
+}
+#page1 .subtitle {
+  font-size: 1.8rem;
+  margin-bottom: 40px;
+}
+#page1 .buttons {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+}
+#page1 .buttons button {
+  padding: 20px 60px;
+  font-size: 1.8rem;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #ff99cc, #ff66aa);
+  color: white;
+  font-weight: 700;
+  border: 2px solid #ff66aa;
+  box-shadow: 0 8px 25px rgba(255, 51, 102, 0.7);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.4s ease;
+  position: relative;
+}
+#page1 .buttons button:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 12px 35px rgba(255, 51, 102, 0.85);
+  background: linear-gradient(135deg, #ff66aa, #ff3399);
+}
+
+/* NU BUTTON */
+#btn-nu {
+  transition: transform 0.3s ease;
+}
+
+/* ---------------- PAGE 2 MENU ---------------- */
+#page2 {
+  background-image: url('images/bg_menu.jpg');
+  flex-direction: column;
+}
+#page2 h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3rem;
+  margin-bottom: 50px;
+  color: #cc0066;
+  text-shadow: 2px 2px 10px #ff99cc;
+}
+.menu-buttons {
+  display: flex;
+  gap: 60px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.menu-buttons button {
+  padding: 20px 60px;
+  font-size: 2rem;
+  font-weight: 700;
+  border-radius: 40px;
+  border: 2px solid #ff66aa;
+  background: linear-gradient(135deg, #ff99cc, #ff66aa);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(255, 51, 102, 0.7);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.4s ease;
+  position: relative;
+}
+.menu-buttons button:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 12px 35px rgba(255, 51, 102, 0.85);
+  background: linear-gradient(135deg, #ff66aa, #ff3399);
+}
+.menu-buttons button::before {
+  content: "💖";
+  margin-right: 10px;
+  font-size: 2rem;
+}
+
+/* ---------------- PAGE AMINTIRI ---------------- */
+#page-amintiri {
+  background: url('images/bg_amintiri.jpg') no-repeat center center fixed;
+  flex-direction: column;
+  padding-top: 40px;
+}
+#page-amintiri h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3rem;
+  margin-bottom: 40px;
+  color: #cc0066;
+  text-shadow: 2px 2px 10px #ff99cc;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin-bottom: 60px;
+}
+.gallery img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(255, 105, 180,0.6);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+}
+.gallery img:hover {
+  transform: scale(1.1) rotate(-2deg);
+  box-shadow: 0 15px 35px rgba(255,51,102,0.85);
+}
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left:0; top:0;
+  width: 100%; height:100%;
+  backdrop-filter: blur(5px);
+  background-color: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.modal.show {
+  display: flex;
+  animation: modalFade 0.5s ease forwards;
+}
+.modal img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(255,51,102,0.8);
+  animation: modalImgZoom 0.5s ease forwards;
+}
+@keyframes modalFade {0%{opacity:0;transform:scale(0.8);}100%{opacity:1;transform:scale(1);}}
+@keyframes modalImgZoom {0%{transform:scale(0.7);opacity:0;}100%{transform:scale(1);opacity:1;}}
+.back-btn {padding:12px 30px;font-size:1.5rem;border-radius:40px;border:2px solid #ff66aa;background:linear-gradient(135deg,#ff99cc,#ff66aa);color:white;cursor:pointer;box-shadow:0 8px 25px rgba(255,51,102,0.7);transition:transform 0.3s ease,box-shadow 0.3s ease,background 0.4s ease;}
+.back-btn:hover {transform:translateY(-5px) scale(1.05);box-shadow:0 12px 35px rgba(255,51,102,0.85);background:linear-gradient(135deg,#ff66aa,#ff3399);}
+
+/* ---------------- PAGE CADOU ---------------- */
+#page-cadou {
+  display: none;
+  background: url('images/bg_cadou.jpg') no-repeat center center fixed;
+  flex-direction: column;
+  padding: 40px 20px;
+  text-align: center;
+  color: #ff3366;
+}
+#page-cadou.show { display:flex; opacity:1; transition:opacity 1s ease;}
+#page-cadou h1{font-family:'Dancing Script',cursive;font-size:3rem;margin-bottom:30px;color:#ff66aa;text-shadow:2px 2px 10px #ff99cc;}
+#page-cadou p{font-size:1.5rem;max-width:800px;line-height:2rem;margin-bottom:40px;text-shadow:1px 1px 5px #ff99cc;}
+#page-cadou img{width:60%;max-width:400px;border-radius:20px;box-shadow:0 10px 35px rgba(255,51,102,0.7);transition:transform 0.4s ease,box-shadow 0.4s ease;cursor:pointer;}
+#page-cadou img:hover{transform:scale(1.05) rotate(-1deg);box-shadow:0 15px 45px rgba(255,51,102,0.85);}
+
+/* ---------------- PAGE MESAJ ---------------- */
+#page-mesaj {
+  display: none;
+  background: url('images/bg_mesaj.jpg') no-repeat center center fixed;
+  flex-direction: column;
+  padding: 50px 20px;
+  text-align: center;
+  color: #ff3366;
+}
+#page-mesaj.show { display:flex; opacity:1; transition:opacity 1s ease;}
+#page-mesaj h1{font-family:'Dancing Script',cursive;font-size:3rem;margin-bottom:40px;color:#ff66aa;text-shadow:2px 2px 10px #ff99cc;}
+#page-mesaj .letter{font-size:1.5rem;max-width:900px;line-height:2rem;padding:20px;background:rgba(255,255,255,0.15);border-radius:20px;box-shadow:0 10px 35px rgba(255,51,102,0.6);font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;color:#fff;overflow-wrap:break-word;min-height:200px;}
+.back-btn-cm {margin-top:40px;padding:12px 30px;font-size:1.5rem;border-radius:40px;border:2px solid #ff66aa;background:linear-gradient(135deg,#ff99cc,#ff66aa);color:white;cursor:pointer;box-shadow:0 8px 25px rgba(255,51,102,0.7);transition:transform 0.3s ease,box-shadow 0.3s ease,background 0.4s ease;}
+.back-btn-cm:hover{transform:translateY(-5px) scale(1.05);box-shadow:0 12px 35px rgba(255,51,102,0.85);background:linear-gradient(135deg,#ff66aa,#ff3399);}
+
+/* ---------------- ANIMATII ---------------- */
+@keyframes pulse {0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);}}
+</style>
+
+<body>
+<!-- PAGINA 1 HOME -->
+<div id="page1" class="page show">
+  <img src="images/urs.png" alt="Urs dragut" class="main-image" />
+  <h1>Draga Andreea</h1>
+  <div class="subtitle">Vrei să fii Valentina mea?</div>
+  <div class="buttons">
+    <button id="btn-da">Da</button>
+    <button id="btn-nu">Nu</button>
+  </div>
+</div>
+
+<!-- PAGINA 2 MENU -->
+<div id="page2" class="page">
+  <h1>Meniu Valentine</h1>
+  <div class="menu-buttons">
+    <button id="menu-amintiri">Amintiri</button>
+    <button id="menu-cadou">Cadou</button>
+    <button id="menu-mesaj">Mesaj</button>
+  </div>
+</div>
+
+<!-- PAGINA 3 AMINTIRI -->
+<div id="page-amintiri" class="page">
+  <h1>Amintirile Noastre</h1>
+  <div class="gallery">
+    <img src="images/amintire1.jpg" alt="Amintire 1" />
+    <img src="images/amintire2.jpg" alt="Amintire 2" />
+    <img src="images/amintire3.jpg" alt="Amintire 3" />
+    <img src="images/amintire4.jpg" alt="Amintire 4" />
+    <img src="images/amintire5.jpg" alt="Amintire 5" />
+    <img src="images/amintire6.jpg" alt="Amintire 6" />
+  </div>
+  <button class="back-btn" id="back-menu1">Înapoi la Meniu</button>
+</div>
+<div class="modal" id="modal-image">
+  <img src="" alt="Zoom Amintire" />
+</div>
+
+<!-- PAGINA 4 CADOU -->
+<div id="page-cadou" class="page">
+  <h1>Un mic cadou pentru tine</h1>
+  <p>Draga mea Andreea, acest cadou simbolizează dragostea și bucuria pe care o aduci în viața mea în fiecare zi. Sper să-ți placă!</p>
+  <img src="images/flori.png" alt="Flori pentru Andreea" />
+  <button class="back-btn-cm" id="back-menu-cadou">Înapoi la Meniu</button>
+</div>
+
+<!-- PAGINA 5 MESAJ -->
+<div id="page-mesaj" class="page">
+  <h1>Scrisoare pentru tine</h1>
+  <div class="letter" id="typewriter-text"></div>
+  <button class="back-btn-cm" id="back-menu-mesaj">Înapoi la Meniu</button>
+</div>
+
+<script>
+// ----------------- SCRIPT -----------------
+const page1 = document.getElementById('page1');
+const page2 = document.getElementById('page2');
+
+const btnDa = document.getElementById('btn-da');
+const btnNu = document.getElementById('btn-nu');
+
+const menuAmintiri = document.getElementById('menu-amintiri');
+const menuCadou = document.getElementById('menu-cadou');
+const menuMesaj = document.getElementById('menu-mesaj');
+
+const pageAmintiri = document.getElementById('page-amintiri');
+const pageCadou = document.getElementById('page-cadou');
+const pageMesaj = document.getElementById('page-mesaj');
+
+const backMenu1 = document.getElementById('back-menu1');
+const backMenuCadou = document.getElementById('back-menu-cadou');
+const backMenuMesaj = document.getElementById('back-menu-mesaj');
+
+// ------------- PAGE1 LOGIC ----------------
+btnNu.addEventListener('mouseenter', () => {
+  const maxX = window.innerWidth - btnNu.offsetWidth - 20;
+  const maxY = window.innerHeight - btnNu.offsetHeight - 20;
+  const newX = Math.random() * maxX;
+  const newY = Math.random() * maxY;
+  btnNu.style.transform = `translate(${newX}px, ${newY}px)`;
+});
+
+btnDa.addEventListener('click', () => {
+  page1.classList.remove('show');
+  page2.classList.add('show');
+});
+
+// ------------- MENU NAVIGATION -------------
+if (menuAmintiri) menuAmintiri.addEventListener('click',()=>{
+  page2.classList.remove('show');
+  pageAmintiri.classList.add('show');
+});
+if (menuCadou) menuCadou.addEventListener('click',()=>{
+  page2.classList.remove('show');
+  pageCadou.classList.add('show');
+});
+if (menuMesaj) menuMesaj.addEventListener('click',()=>{
+  page2.classList.remove('show');
+  pageMesaj.classList.add('show');
+  startTypewriter();
+});
+
+// ------------- BACK BUTTONS ----------------
+backMenu1.addEventListener('click',()=>{ pageAmintiri.classList.remove('show'); page2.classList.add('show'); });
+backMenuCadou.addEventListener('click',()=>{ pageCadou.classList.remove('show'); page2.classList.add('show'); });
+backMenuMesaj.addEventListener('click',()=>{ pageMesaj.classList.remove('show'); page2.classList.add('show'); });
+
+// ------------- GALLERY MODAL -------------
+const galleryImages = document.querySelectorAll('#page-amintiri .gallery img');
+const modal = document.getElementById('modal-image');
+const modalImg = modal.querySelector('img');
+
+galleryImages.forEach(img=>{
+  img.addEventListener('click',()=>{
+    modal.classList.add('show');
+    modalImg.src = img.src;
+    modalImg.alt = img.alt;
+  });
+});
+modal.addEventListener('click',()=>{ modal.classList.remove('show'); });
+
+// ------------- TYPEWRITER ----------------
+const text=`Draga mea Andreea,
+
+Fiecare zi alături de tine este un cadou prețios. Îți mulțumesc pentru răbdarea ta,zâmbetul tău, pentru inima ta mare și pentru tot ce faci ca să îmi faci viața mai frumoasă. Sper ca această mică surpriză să îți aducă bucurie și să simți cât de mult te iubesc. 💖
+
+Cu toată dragostea,
+Al tău Bogdan`;
+
+const typewriterDiv = document.getElementById('typewriter-text');
+
+function startTypewriter(){
+  typewriterDiv.innerHTML='';
+  let i=0;
+  const speed=50;
+  function type(){
+    if(i<text.length){
+      typewriterDiv.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(type,speed);
+    }
+  }
+  type();
+}
+</script>
+
+</body>
+</html>
